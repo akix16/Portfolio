@@ -1,66 +1,30 @@
-// PROJECT CARD ANIMATION
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
 
-const cards = document.querySelectorAll(".project-card");
+if (menuButton && navLinks) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+    navLinks.classList.toggle("is-open", !isOpen);
+  });
 
-cards.forEach((card) => {
-
-    card.addEventListener("mouseenter", () => {
-
-        card.style.boxShadow =
-            "0 20px 50px rgba(124, 58, 237, 0.18)";
-
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+      navLinks.classList.remove("is-open");
     });
+  });
 
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.boxShadow = "none";
-
-    });
-
-});
-
-
-// SCROLL REVEAL
-
-const sections = document.querySelectorAll(".section");
-
-const observer = new IntersectionObserver(
-
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.style.opacity = "1";
-
-                entry.target.style.transform =
-                    "translateY(0)";
-
-            }
-
-        });
-
-    },
-
-    {
-        threshold: 0.1
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation");
+      navLinks.classList.remove("is-open");
     }
+  });
+}
 
-);
-
-
-sections.forEach((section) => {
-
-    section.style.opacity = "0";
-
-    section.style.transform =
-        "translateY(30px)";
-
-    section.style.transition =
-        "all 0.8s ease";
-
-    observer.observe(section);
-
-});
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
